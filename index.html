@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bonobhumi Creative — Asset & Custody</title>
+  <link rel="icon" type="image/webp" href="https://cdn2.bizmation.xyz/bonobhumi/2026/03/880532378021773830725.webp" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Hind Siliguri + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS v2 SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hind Siliguri', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SF Mono', 'monospace'],
+          },
+          colors: {
+            forest: {
+              800: '#16442D',
+              700: '#10664D',
+              600: '#188061',
+              500: '#1E9B76',
+              400: '#34C796',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #F5F5F7;
+      --bg-card: #FFFFFF;
+      --bg-card-hover: #FAFAFC;
+      --bg-pill: rgba(0, 0, 0, 0.045);
+      --bg-pill-hover: rgba(0, 0, 0, 0.08);
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --border-hover: rgba(0, 0, 0, 0.16);
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --text-tertiary: #86868B;
+      --glass-nav: rgba(245, 245, 247, 0.82);
+      --glass-sheet: rgba(255, 255, 255, 0.94);
+      --logo-frame-bg: #FFFFFF;
+      --accent-green: #10664D;
+      --accent-green-hover: #188061;
+      --card-spotlight: rgba(16, 102, 77, 0.13);
+      --card-border-glow: rgba(16, 102, 77, 0.42);
+      --cursor-ring: rgba(16, 102, 77, 0.55);
+      --cursor-dot: #10664D;
+      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --card-shadow-hover: 0 12px 28px rgba(16, 102, 77, 0.09), 0 2px 6px rgba(0, 0, 0, 0.03);
+      --spring-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.dark {
+      --bg-canvas: #09090B;
+      --bg-card: #121215;
+      --bg-card-hover: #18181C;
+      --bg-pill: #0E0E11;
+      --bg-pill-hover: #1A1A1F;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --text-primary: #F5F5F7;
+      --text-secondary: #8E8E93;
+      --text-tertiary: #636366;
+      --glass-nav: rgba(9, 9, 11, 0.80);
+      --glass-sheet: rgba(18, 18, 21, 0.94);
+      --logo-frame-bg: #18181C;
+      --accent-green: #10664D;
+      --accent-green-hover: #188061;
+      --card-spotlight: rgba(52, 199, 150, 0.16);
+      --card-border-glow: rgba(52, 199, 150, 0.48);
+      --cursor-ring: rgba(52, 199, 150, 0.65);
+      --cursor-dot: #34C796;
+      --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+      --card-shadow-hover: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(16, 102, 77, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.36s var(--spring-ease), color 0.36s var(--spring-ease);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Frosted Glass Top Navbar */
+    .frosted-nav {
+      background-color: var(--glass-nav);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.36s var(--spring-ease), border-color 0.36s var(--spring-ease);
+    }
+
+    /* Frosted Glass Modal / Sheet */
+    .frosted-sheet {
+      background-color: var(--glass-sheet);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Tactile Spring Buttons */
+    .spring-press {
+      transition: transform 0.25s var(--spring-ease), background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+    }
+    .spring-press:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes cardEntrance {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 2-Column Tactile Bento Card — Mouse-Tracking Accent Glow */
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--card-shadow);
+      transition:
+        transform 0.34s var(--spring-ease),
+        background-color 0.28s var(--spring-ease),
+        border-color 0.28s var(--spring-ease),
+        box-shadow 0.34s var(--spring-ease);
+      cursor: pointer;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--card-spotlight),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--card-border-glow),
+        transparent 70%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bento-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      background-color: var(--bg-card-hover);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .bento-card:hover::before,
+    .bento-card:hover::after {
+      opacity: 1;
+    }
+
+    .bento-card:active {
+      transform: scale(0.988);
+    }
+
+    /* Fluid Custom Animated Cursor (Desktop Pointer Devices Only) */
+    @media (hover: hover) and (pointer: fine) {
+      #custom-cursor-ring,
+      #custom-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        will-change: transform, width, height, opacity;
+      }
+
+      #custom-cursor-ring {
+        width: 30px;
+        height: 30px;
+        margin-left: -15px;
+        margin-top: -15px;
+        border-radius: 9999px;
+        border: 1.5px solid var(--cursor-ring);
+        background-color: transparent;
+        transition:
+          width 0.28s var(--spring-ease),
+          height 0.28s var(--spring-ease),
+          margin 0.28s var(--spring-ease),
+          background-color 0.28s ease,
+          border-color 0.28s ease,
+          opacity 0.25s ease;
+      }
+
+      #custom-cursor-ring.is-hovering {
+        width: 46px;
+        height: 46px;
+        margin-left: -23px;
+        margin-top: -23px;
+        background-color: rgba(16, 102, 77, 0.10);
+        border-color: var(--cursor-dot);
+      }
+
+      #custom-cursor-ring.is-pressed {
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        margin-top: -12px;
+      }
+
+      #custom-cursor-dot {
+        width: 5px;
+        height: 5px;
+        margin-left: -2.5px;
+        margin-top: -2.5px;
+        border-radius: 9999px;
+        background-color: var(--cursor-dot);
+        transition: opacity 0.25s ease, transform 0.2s ease;
+      }
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #custom-cursor-ring,
+      #custom-cursor-dot {
+        display: none !important;
+      }
+    }
+
+    @keyframes sheetRise {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.975);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-bento {
+      animation: cardEntrance 0.4s var(--spring-ease) both;
+    }
+
+    .animate-sheet {
+      animation: sheetRise 0.32s var(--spring-ease) both;
+    }
+
+    /* Clean Horizontal Scroll without Scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Native Select Option Contrast */
+    select option {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-forest-700 selection:text-white">
+
+  <!-- Fluid Animated Custom Cursor Elements -->
+  <div id="custom-cursor-ring" aria-hidden="true"></div>
+  <div id="custom-cursor-dot" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN INTERACTIVE STUDIO SHELL                             -->
+  <!-- ========================================================= -->
+  <div id="app-shell" class="min-h-screen flex flex-col">
+
+    <!-- 1. Frosted Glass Top Navbar -->
+    <header class="sticky top-0 z-30 frosted-nav">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+
+        <!-- Brand Logo + Quiet Locked Location Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="h-9 w-9 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background-color: var(--logo-frame-bg); border: 1px solid var(--border-hairline);">
+              <img
+                src="https://cdn2.bizmation.xyz/bonobhumi/2026/03/880532378021773830725.webp"
+                alt="Bonobhumi Creative"
+                class="h-7 w-7 object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+              />
+              <span class="hidden items-center justify-center text-[11px] font-bold tracking-tight text-forest-400">BC</span>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[14px] sm:text-[15px] font-semibold tracking-[-0.02em] truncate leading-tight">Bonobhumi Creative</div>
+              <div class="text-[11px] text-[var(--text-tertiary)] truncate leading-tight">Asset Custody · Muksudpur College Morr</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Right Controls: Sync Pill, History, Theme Toggle -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+          <!-- Supabase Sync Status Pill -->
+          <button onclick="openModal('supabaseModal')" class="spring-press flex items-center gap-2 px-3 py-1.5 rounded-full text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" title="Cloud Sync Settings">
+            <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-zinc-400"></span>
+            <span id="syncLabel">Local Mode</span>
+          </button>
+
+          <!-- Assignment History Drawer Button -->
+          <button onclick="toggleDrawer(true)" class="spring-press relative p-2 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" title="Assignment History">
+            <i data-lucide="history" class="w-4 h-4"></i>
+            <span id="historyDot" class="hidden absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-forest-400"></span>
+          </button>
+
+          <!-- Night / Day Theme Toggle -->
+          <button onclick="toggleTheme()" class="spring-press flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" title="Toggle Night / Day Mode">
+            <i id="themeIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
+            <span id="themeText" class="hidden sm:inline">Night</span>
+          </button>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 pt-10 pb-20 space-y-8">
+
+      <!-- 2. Spacious Hero Header -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-medium tracking-wider uppercase text-[var(--text-tertiary)]">
+            Studio Equipment &amp; Workstations · Muksudpur College Morr
+          </p>
+          <div class="flex items-baseline gap-3">
+            <h1 class="text-[30px] sm:text-[36px] font-semibold tracking-[-0.025em] leading-none">
+              Team Custody
+            </h1>
+            <span id="heroTotalCount" class="text-[14px] font-mono text-[var(--text-tertiary)] tabular-nums">
+              13 items
+            </span>
+          </div>
+        </div>
+
+        <button onclick="openAddAssetModal()" class="spring-press self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-[13px] font-medium text-white" style="background-color: var(--accent-green);">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Add Asset</span>
+        </button>
+      </section>
+
+      <!-- 3. Tactile Team Roster Segmented Bar -->
+      <section class="space-y-4">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="rosterPillBar">
+          <!-- Populated dynamically: All, Rohaan, Himu, Atanu, Riyad, Ayon, Jawad, Office Pool + Add Member -->
+        </div>
+
+        <!-- Contextual Member Action Bar -->
+        <div id="contextualMemberBar" class="rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 transition-all" style="background-color: var(--bg-card); border: 1px solid var(--border-hairline);">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 4. Quiet Search & Category Text Tabs -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
+        <!-- Category Text Tabs -->
+        <div id="categoryTabBar" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Minimal Search Input -->
+        <div class="relative w-full md:w-64 shrink-0">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[var(--text-tertiary)] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderBentoGrid()"
+            placeholder="Search gear or code..."
+            class="w-full rounded-full pl-9 pr-4 py-1.5 text-[13px] placeholder-[var(--text-tertiary)] focus:outline-none transition-all"
+            style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline); color: var(--text-primary);"
+          />
+        </div>
+      </section>
+
+      <!-- 5. 2-Column Tactile Bento Cards Grid -->
+      <section id="bentoGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- Populated dynamically -->
+      </section>
+
+    </main>
+
+    <!-- Whisper-Quiet Footer -->
+    <footer class="max-w-5xl w-full mx-auto px-5 sm:px-8 py-8 flex items-center justify-between text-[11px] text-[var(--text-tertiary)] border-t" style="border-color: var(--border-hairline);">
+      <div class="flex items-center gap-2">
+        <span>Bonobhumi Creative · Muksudpur College Morr</span>
+      </div>
+      <span>Tap any item card to reassign or edit</span>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SHEET 1: TAP-TO-INSPECT & 1-CLICK REASSIGNMENT SHEET      -->
+  <!-- ========================================================= -->
+  <div id="inspectModal" onclick="if(event.target===this) closeModal('inspectModal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-xs">
+    <div class="frosted-sheet animate-sheet w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 space-y-6">
+
+      <!-- Top Header -->
+      <div class="flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span id="inspectCode" class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">CAM-01</span>
+            <span id="inspectCategory" class="text-[12px] text-[var(--text-tertiary)]">Camera</span>
+          </div>
+          <h2 id="inspectName" class="text-[22px] font-semibold tracking-[-0.02em]">Sony FX3</h2>
+          <p id="inspectSpecs" class="text-[13px] text-[var(--text-secondary)]">Full-Frame Cinema Line Body</p>
+        </div>
+
+        <button onclick="closeModal('inspectModal')" class="spring-press p-2 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)]" style="background-color: var(--bg-pill);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 1-Tap Custodian Reassignment Grid -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label class="text-[12px] font-medium text-[var(--text-secondary)]">Assign Custody To</label>
+          <span class="text-[11px] text-[var(--text-tertiary)]">Tap a name to transfer instantly</span>
+        </div>
+
+        <div id="inspectHolderPills" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically with all members including Jawad -->
+        </div>
+
+        <!-- Optional Handover Note -->
+        <div class="pt-1">
+          <input
+            type="text"
+            id="inspectNoteInput"
+            placeholder="Optional handover note (e.g. Studio shoot setup)..."
+            class="w-full rounded-xl px-3.5 py-2 text-[12px] placeholder-[var(--text-tertiary)] focus:outline-none"
+            style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);"
+          />
+        </div>
+      </div>
+
+      <!-- Edit & Remove Actions -->
+      <div class="pt-4 border-t flex items-center justify-between gap-3" style="border-color: var(--border-hairline);">
+        <button type="button" onclick="switchInspectToEdit()" class="spring-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Edit Specs &amp; Condition</span>
+        </button>
+
+        <button type="button" onclick="deleteInspectedAsset()" class="spring-press inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] font-medium text-rose-500 hover:bg-rose-500/10">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          <span>Remove</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SHEET 2: ADD / EDIT ASSET DETAILS MODAL                   -->
+  <!-- ========================================================= -->
+  <div id="assetFormModal" onclick="if(event.target===this) closeModal('assetFormModal')" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55 backdrop-blur-xs">
+    <div class="frosted-sheet animate-sheet w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 id="assetFormTitle" class="text-[18px] font-semibold tracking-[-0.02em]">Add New Asset</h3>
+          <p class="text-[12px] text-[var(--text-secondary)]">Muksudpur College Morr</p>
+        </div>
+        <button onclick="closeModal('assetFormModal')" class="spring-press p-2 rounded-full text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAssetFormSubmit(event)" class="space-y-4">
+        <input type="hidden" id="formAssetId" />
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Code</label>
+            <input type="text" id="formCode" required placeholder="CAM-05" class="w-full rounded-xl px-3 py-2 text-[13px] font-mono uppercase focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Item Name</label>
+            <input type="text" id="formName" required placeholder="e.g. Sony FE 85mm f/1.4 GM" class="w-full rounded-xl px-3 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Category</label>
+            <select id="formCategory" class="w-full rounded-xl px-3 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+              <option value="Camera">Camera</option>
+              <option value="Lens">Lens</option>
+              <option value="Rig & Audio">Rig &amp; Audio</option>
+              <option value="Light">Light</option>
+              <option value="Workstation">Workstation</option>
+              <option value="Storage">Storage</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Assigned Custodian</label>
+            <select id="formHolder" class="w-full rounded-xl px-3 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Specifications</label>
+          <input type="text" id="formSpecs" placeholder="e.g. Full-Frame Cinema Line Body" class="w-full rounded-xl px-3 py-2 text-[13px] placeholder-[var(--text-tertiary)] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Condition</label>
+          <select id="formCondition" class="w-full rounded-xl px-3 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+            <option value="Good">Good</option>
+            <option value="Needs Service">Needs Service</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('assetFormModal')" class="spring-press px-4 py-2 rounded-full text-[13px] font-medium text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">
+            Cancel
+          </button>
+          <button type="submit" class="spring-press px-5 py-2 rounded-full text-[13px] font-medium text-white" style="background-color: var(--accent-green);">
+            Save Asset
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SHEET 3: ADD / EDIT TEAM MEMBER MODAL                     -->
+  <!-- ========================================================= -->
+  <div id="addMemberModal" onclick="if(event.target===this) closeModal('addMemberModal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="frosted-sheet animate-sheet w-full max-w-xs rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="memberModalTitle" class="text-[16px] font-semibold tracking-[-0.02em]">Add Team Member</h3>
+        <button onclick="closeModal('addMemberModal')" class="spring-press p-1.5 rounded-full text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleMemberFormSubmit(event)" class="space-y-3">
+        <input type="hidden" id="editMemberId" />
+        <div>
+          <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Full Name</label>
+          <input type="text" id="newMemberName" required placeholder="e.g. Tanvir" class="w-full rounded-xl px-3.5 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Role</label>
+          <input type="text" id="newMemberRole" placeholder="e.g. Assistant Editor" class="w-full rounded-xl px-3.5 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="deleteMemberBtn" onclick="deleteCurrentMember()" class="hidden spring-press px-3 py-1.5 rounded-full text-[12px] font-medium text-rose-500 hover:bg-rose-500/10">
+            Delete
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('addMemberModal')" class="spring-press px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[var(--text-secondary)]">Cancel</button>
+            <button type="submit" id="saveMemberSubmitBtn" class="spring-press px-4 py-1.5 rounded-full text-[12px] font-medium text-white" style="background-color: var(--accent-green);">Add</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SHEET 3: ADD TEAM MEMBER MODAL                            -->
+  <!-- ========================================================= -->
+  <div id="addMemberModal" onclick="if(event.target===this) closeModal('addMemberModal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+    <div class="frosted-sheet animate-sheet w-full max-w-xs rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-semibold tracking-[-0.02em]">Add Team Member</h3>
+        <button onclick="closeModal('addMemberModal')" class="spring-press p-1.5 rounded-full text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form onsubmit="handleAddMemberSubmit(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Full Name</label>
+          <input type="text" id="newMemberName" required placeholder="e.g. Tanvir" class="w-full rounded-xl px-3.5 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-medium text-[var(--text-secondary)] mb-1">Role</label>
+          <input type="text" id="newMemberRole" placeholder="e.g. Assistant Editor" class="w-full rounded-xl px-3.5 py-2 text-[13px] focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('addMemberModal')" class="spring-press px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[var(--text-secondary)]">Cancel</button>
+          <button type="submit" class="spring-press px-4 py-1.5 rounded-full text-[12px] font-medium text-white" style="background-color: var(--accent-green);">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SHEET 4: SUPABASE REALTIME SYNC MODAL                     -->
+  <!-- ========================================================= -->
+  <div id="supabaseModal" onclick="if(event.target===this) closeModal('supabaseModal')" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-xs overflow-y-auto">
+    <div class="frosted-sheet animate-sheet w-full max-w-lg rounded-3xl p-6 sm:p-7 space-y-5 my-8">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-[18px] font-semibold tracking-[-0.02em]">Supabase Realtime Sync</h3>
+          <p class="text-[12px] text-[var(--text-secondary)] mt-0.5">Live database sync across all phones & workstations</p>
+        </div>
+        <button onclick="closeModal('supabaseModal')" class="spring-press p-1.5 rounded-full text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Step 1: Copy SQL Setup Script -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-medium text-[var(--text-secondary)]">1. Run SQL in Supabase SQL Editor</span>
+          <button type="button" onclick="copySetupSQL()" class="spring-press inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+            <i data-lucide="copy" class="w-3 h-3"></i>
+            <span>Copy SQL Setup Script</span>
+          </button>
+        </div>
+        <pre id="supabaseSqlCode" class="text-[11px] font-mono text-[var(--text-secondary)] p-3.5 rounded-2xl overflow-x-auto max-h-40 leading-relaxed select-all" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">-- 1. Create Assets & Custody Logs Tables
+create table if not exists public.bonobhumi_assets (
+  id text primary key,
+  code text not null,
+  name text not null,
+  category text not null,
+  specs text default '',
+  holder text not null,
+  location text not null default 'Muksudpur College Morr',
+  condition text not null default 'Good',
+  updated_at timestamptz default now()
+);
+
+create table if not exists public.bonobhumi_custody_logs (
+  id text primary key,
+  asset_code text not null,
+  asset_name text not null,
+  from_holder text not null,
+  to_holder text not null,
+  location text not null default 'Muksudpur College Morr',
+  note text default '',
+  timestamp timestamptz default now()
+);
+
+-- 2. Enable Open Access Policies (No Auth Friction)
+alter table public.bonobhumi_assets enable row level security;
+alter table public.bonobhumi_custody_logs enable row level security;
+
+drop policy if exists "Public full access assets" on public.bonobhumi_assets;
+create policy "Public full access assets" on public.bonobhumi_assets for all using (true) with check (true);
+
+drop policy if exists "Public full access logs" on public.bonobhumi_custody_logs;
+create policy "Public full access logs" on public.bonobhumi_custody_logs for all using (true) with check (true);
+
+-- 3. Grant Table & Schema Privileges to anon / authenticated roles
+grant usage on schema public to anon, authenticated;
+grant all on table public.bonobhumi_assets to anon, authenticated;
+grant all on table public.bonobhumi_custody_logs to anon, authenticated;
+
+-- 4. Safely Enable Realtime (Idempotent)
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'bonobhumi_assets'
+  ) then
+    alter publication supabase_realtime add table public.bonobhumi_assets;
+  end if;
+
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'bonobhumi_custody_logs'
+  ) then
+    alter publication supabase_realtime add table public.bonobhumi_custody_logs;
+  end if;
+end $$;</pre>
+      </div>
+
+      <!-- Step 2: Project URL & Anon Public Key -->
+      <form onsubmit="saveSupabaseConfig(event)" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[12px] font-medium text-[var(--text-secondary)]">2. Connect Credentials</span>
+          <span id="sbHealthBadge" class="text-[11px] font-mono text-[var(--text-tertiary)]">Not connected</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-[var(--text-tertiary)] mb-1">Supabase Project URL</label>
+            <input type="url" id="sbProjectUrl" required placeholder="https://fvuinkldkwnaglveltjb.supabase.co" class="w-full rounded-xl px-3 py-2 text-[12px] font-mono focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[var(--text-tertiary)] mb-1">Anon / Publishable Key</label>
+            <input type="text" id="sbAnonKey" required placeholder="sb_publishable_..." class="w-full rounded-xl px-3 py-2 text-[12px] font-mono focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="disconnectSupabase()" id="disconnectSbBtn" class="hidden spring-press px-3 py-1.5 rounded-full text-[12px] font-medium text-rose-500 hover:bg-rose-500/10">
+              Disconnect
+            </button>
+            <button type="button" onclick="pushLocalToSupabase()" id="pushLocalSbBtn" class="hidden spring-press px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+              Sync Local → Cloud
+            </button>
+          </div>
+          <button type="submit" id="connectSbSubmitBtn" class="spring-press ml-auto px-5 py-2 rounded-full text-[12px] font-medium text-white" style="background-color: var(--accent-green);">
+            Connect & Sync Live
+          </button>
+        </div>
+      </form>
+
+      <!-- Snapshot Backup & Reset -->
+      <div class="pt-3 border-t flex items-center justify-between text-[12px]" style="border-color: var(--border-hairline);">
+        <span class="text-[var(--text-tertiary)]">Offline Backup</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="exportJSON()" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium">Export JSON</button>
+          <label class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-medium cursor-pointer">
+            Import JSON
+            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="resetDefaultData()" class="text-[var(--text-tertiary)] hover:text-rose-500">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER ASSIGNMENT HISTORY DRAWER                      -->
+  <!-- ========================================================= -->
+  <div id="drawerBackdrop" onclick="toggleDrawer(false)" class="fixed inset-0 z-40 hidden bg-black/45 backdrop-blur-xs transition-opacity"></div>
+  <aside id="historyDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-sm frosted-sheet border-l transform translate-x-full transition-transform duration-300 flex flex-col" style="transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);">
+    <div class="px-6 h-16 border-b flex items-center justify-between" style="border-color: var(--border-hairline);">
+      <div>
+        <h3 class="text-[14px] font-semibold tracking-[-0.01em]">Assignment History</h3>
+        <p class="text-[11px] text-[var(--text-secondary)]">Muksudpur College Morr</p>
+      </div>
+      <button onclick="toggleDrawer(false)" class="spring-press p-1.5 rounded-full text-[var(--text-secondary)]" style="background-color: var(--bg-pill);">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div id="historyList" class="flex-1 overflow-y-auto divide-y px-6" style="border-color: var(--border-hairline);">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- Whisper-Quiet Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2 rounded-full frosted-sheet text-[12px] font-medium">
+    <span class="w-1.5 h-1.5 rounded-full bg-forest-400"></span>
+    <span id="toastText">Updated</span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC & SUPABASE REALTIME                     -->
+  <!-- ========================================================= -->
+  <script>
+    const LOCKED_LOCATION = 'Muksudpur College Morr';
+    const LOGO_URL = 'https://cdn2.bizmation.xyz/bonobhumi/2026/03/880532378021773830725.webp';
+    const DEFAULT_SUPABASE_CONFIG = {
+      url: 'https://fvuinkldkwnaglveltjb.supabase.co',
+      anonKey: 'sb_publishable_tMnvrZ7E92S8S4dkuRRbeA_Vd5svTLV'
+    };
+
+    const DEFAULT_MEMBERS = [
+      { id: 'Rohaan', name: 'Rohaan', role: 'Senior Cinematographer & Editor' },
+      { id: 'Himu', name: 'Himu', role: 'Creative Production' },
+      { id: 'Atanu', name: 'Atanu', role: 'Audio & Field Production' },
+      { id: 'Riyad', name: 'Riyad', role: 'Post-Production & Media' },
+      { id: 'Ayon', name: 'Ayon', role: 'Operation Manager' },
+      { id: 'Jawad', name: 'Jawad', role: 'Cinematography & Production' },
+      { id: 'Office Pool', name: 'Office Pool', role: 'Shared Studio Shelf' }
+    ];
+
+    const CATEGORIES = [
+      'All',
+      'Camera',
+      'Lens',
+      'Rig & Audio',
+      'Light',
+      'Workstation',
+      'Storage'
+    ];
+
+    const DEFAULT_ASSETS = [
+      {
+        id: 'ast-cam-01',
+        code: 'CAM-01',
+        name: 'Sony FX3',
+        category: 'Camera',
+        specs: 'Full-Frame Cinema Line Body',
+        holder: 'Rohaan',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:00:00Z'
+      },
+      {
+        id: 'ast-cam-02',
+        code: 'CAM-02',
+        name: 'Sony a7 V',
+        category: 'Camera',
+        specs: 'Hybrid Full-Frame Mirrorless',
+        holder: 'Rohaan',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:05:00Z'
+      },
+      {
+        id: 'ast-cam-03',
+        code: 'CAM-03',
+        name: 'Sony a7C Mark II',
+        category: 'Camera',
+        specs: 'Compact Full-Frame Body',
+        holder: 'Himu',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:10:00Z'
+      },
+      {
+        id: 'ast-cam-04',
+        code: 'CAM-04',
+        name: 'Sony ZV-E10',
+        category: 'Camera',
+        specs: 'APS-C Content Camera',
+        holder: 'Jawad',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:15:00Z'
+      },
+      {
+        id: 'ast-lens-01',
+        code: 'LENS-01',
+        name: 'Sony FE 24-70mm f/2.8 GM II',
+        category: 'Lens',
+        specs: 'G Master Standard Zoom',
+        holder: 'Rohaan',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:20:00Z'
+      },
+      {
+        id: 'ast-lens-02',
+        code: 'LENS-02',
+        name: 'Sigma 35mm f/1.4 DG HSM Art',
+        category: 'Lens',
+        specs: 'E-Mount Prime Lens',
+        holder: 'Himu',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:25:00Z'
+      },
+      {
+        id: 'ast-rig-01',
+        code: 'RIG-01',
+        name: 'DJI RS 4 Gimbal',
+        category: 'Rig & Audio',
+        specs: '3-Axis Motorized Gimbal',
+        holder: 'Jawad',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:30:00Z'
+      },
+      {
+        id: 'ast-aud-01',
+        code: 'AUD-01',
+        name: 'Røde Wireless PRO',
+        category: 'Rig & Audio',
+        specs: 'Dual-Channel 32-Bit Float Mic',
+        holder: 'Atanu',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:35:00Z'
+      },
+      {
+        id: 'ast-rig-02',
+        code: 'RIG-02',
+        name: 'Rail-Mounted Teleprompter',
+        category: 'Rig & Audio',
+        specs: 'Portable Camera Teleprompter',
+        holder: 'Ayon',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:40:00Z'
+      },
+      {
+        id: 'ast-lgt-01',
+        code: 'LGT-01',
+        name: 'COB Studio Light Kit',
+        category: 'Light',
+        specs: 'Bi-Color Key Light & Softbox',
+        holder: 'Office Pool',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:45:00Z'
+      },
+      {
+        id: 'ast-pc-01',
+        code: 'PC-01',
+        name: 'Editing Workstation PC',
+        category: 'Workstation',
+        specs: 'Ryzen 5 7500F / 32GB DDR5 / Arc A770 16GB',
+        holder: 'Rohaan',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:50:00Z'
+      },
+      {
+        id: 'ast-pc-02',
+        code: 'PC-02',
+        name: 'Apple Mac mini M4',
+        category: 'Workstation',
+        specs: 'macOS Tahoe · Studio Desk',
+        holder: 'Riyad',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T09:55:00Z'
+      },
+      {
+        id: 'ast-str-01',
+        code: 'STR-01',
+        name: 'ANDBON Digital Dry Cabinet',
+        category: 'Storage',
+        specs: 'Humidity Controlled at 49% RH',
+        holder: 'Office Pool',
+        location: LOCKED_LOCATION,
+        condition: 'Good',
+        updatedAt: '2026-11-27T10:00:00Z'
+      }
+    ];
+
+    const DEFAULT_LOGS = [
+      {
+        id: 'log-init-1',
+        assetCode: 'CAM-04',
+        assetName: 'Sony ZV-E10',
+        fromHolder: 'Office Pool',
+        toHolder: 'Jawad',
+        location: LOCKED_LOCATION,
+        note: 'Assigned for cinematography & production',
+        timestamp: '2026-11-27T09:15:00Z'
+      },
+      {
+        id: 'log-init-2',
+        assetCode: 'RIG-01',
+        assetName: 'DJI RS 4 Gimbal',
+        fromHolder: 'Office Pool',
+        toHolder: 'Jawad',
+        location: LOCKED_LOCATION,
+        note: 'Paired with camera rig',
+        timestamp: '2026-11-27T09:30:00Z'
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      ASSETS: 'bonobhumi_custody_assets_v4',
+      LOGS: 'bonobhumi_custody_logs_v4',
+      MEMBERS: 'bonobhumi_custody_members_v4',
+      THEME: 'bonobhumi_custody_theme_v4',
+      SB_CONFIG: 'bonobhumi_custody_sb_v4'
+    };
+
+    let state = {
+      assets: [],
+      logs: [],
+      members: [],
+      selectedMember: 'All',
+      selectedCategory: 'All',
+      inspectedAssetId: null,
+      theme: 'dark',
+      supabaseConfig: null,
+      isCloudConnected: false
+    };
+
+    let supabaseClient = null;
+    let realtimeChannel = null;
+
+    // ==========================================
+    // 1. INITIALIZATION & THEME PERSISTENCE
+    // ==========================================
+    function initApp() {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      applyTheme(savedTheme, false);
+
+      const savedMembers = localStorage.getItem(STORAGE_KEYS.MEMBERS);
+      state.members = savedMembers ? JSON.parse(savedMembers) : [...DEFAULT_MEMBERS];
+      if (!state.members.some(m => m.id === 'Jawad')) {
+        state.members.splice(5, 0, { id: 'Jawad', name: 'Jawad', role: 'Cinematography & Production' });
+      }
+
+      const savedAssets = localStorage.getItem(STORAGE_KEYS.ASSETS);
+      const rawAssets = savedAssets ? JSON.parse(savedAssets) : [...DEFAULT_ASSETS];
+      state.assets = rawAssets.map(a => ({
+        ...a,
+        location: LOCKED_LOCATION,
+        condition: a.condition === 'Needs Service' ? 'Needs Service' : 'Good'
+      }));
+
+      const savedLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
+      state.logs = savedLogs ? JSON.parse(savedLogs) : [...DEFAULT_LOGS];
+
+      const savedSb = localStorage.getItem(STORAGE_KEYS.SB_CONFIG);
+      if (savedSb) {
+        try {
+          state.supabaseConfig = JSON.parse(savedSb);
+        } catch (e) {
+          state.supabaseConfig = { ...DEFAULT_SUPABASE_CONFIG };
+        }
+      } else {
+        state.supabaseConfig = { ...DEFAULT_SUPABASE_CONFIG };
+      }
+
+      if (state.supabaseConfig) {
+        state.supabaseConfig.url = normalizeSbUrl(state.supabaseConfig.url || '');
+        document.getElementById('sbProjectUrl').value = state.supabaseConfig.url;
+        document.getElementById('sbAnonKey').value = state.supabaseConfig.anonKey || '';
+      }
+
+      populateSelects();
+      renderAll();
+
+      if (state.supabaseConfig && window.supabase) {
+        connectSupabase(state.supabaseConfig, false);
+      }
+    }
+
+    function applyTheme(mode, persist = true) {
+      state.theme = mode;
+      const html = document.documentElement;
+      const icon = document.getElementById('themeIcon');
+      const text = document.getElementById('themeText');
+
+      if (mode === 'dark') {
+        html.classList.add('dark');
+        if (icon) icon.setAttribute('data-lucide', 'moon');
+        if (text) text.textContent = 'Night';
+      } else {
+        html.classList.remove('dark');
+        if (icon) icon.setAttribute('data-lucide', 'sun');
+        if (text) text.textContent = 'Day';
+      }
+
+      if (persist) localStorage.setItem(STORAGE_KEYS.THEME, mode);
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark', true);
+    }
+
+    function persistLocal() {
+      state.assets = state.assets.map(a => ({ ...a, location: LOCKED_LOCATION }));
+      localStorage.setItem(STORAGE_KEYS.ASSETS, JSON.stringify(state.assets));
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
+      localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(state.members));
+    }
+
+    // ==========================================
+    // 2. SUPABASE REALTIME SYNC (HARDENED)
+    // ==========================================
+    function normalizeSbUrl(raw) {
+      return raw.trim().replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '');
+    }
+
+    async function connectSupabase(config, manual = true) {
+      if (!window.supabase) return;
+      const submitBtn = document.getElementById('connectSbSubmitBtn');
+      const healthBadge = document.getElementById('sbHealthBadge');
+      const cleanUrl = normalizeSbUrl(config.url || '');
+
+      if (submitBtn) submitBtn.textContent = 'Connecting...';
+      if (healthBadge) healthBadge.textContent = 'Testing connection...';
+
+      try {
+        supabaseClient = window.supabase.createClient(cleanUrl, config.anonKey, {
+          realtime: { params: { eventsPerSecond: 10 } }
+        });
+
+        const [assetsRes, logsRes] = await Promise.all([
+          supabaseClient.from('bonobhumi_assets').select('*').order('code', { ascending: true }),
+          supabaseClient.from('bonobhumi_custody_logs').select('*').order('timestamp', { ascending: false }).limit(100)
+        ]);
+
+        if (assetsRes.error) throw assetsRes.error;
+
+        state.isCloudConnected = true;
+        updateSyncIndicator(true);
+        if (healthBadge) {
+          healthBadge.textContent = `Connected (${assetsRes.data ? assetsRes.data.length : 0} rows)`;
+          healthBadge.className = 'text-[11px] font-mono text-forest-400';
+        }
+
+        if (assetsRes.data && assetsRes.data.length > 0) {
+          state.assets = assetsRes.data.map(r => ({
+            id: r.id,
+            code: r.code,
+            name: r.name,
+            category: r.category,
+            specs: r.specs || '',
+            holder: r.holder,
+            location: LOCKED_LOCATION,
+            condition: r.condition === 'Needs Service' ? 'Needs Service' : 'Good',
+            updatedAt: r.updated_at
+          }));
+          state.assets.forEach(a => ensureMemberExists(a.holder));
+        } else {
+          await pushLocalToSupabase(true);
+        }
+
+        if (logsRes.data && logsRes.data.length > 0) {
+          state.logs = logsRes.data.map(r => ({
+            id: r.id,
+            assetCode: r.asset_code,
+            assetName: r.asset_name,
+            fromHolder: r.from_holder,
+            toHolder: r.to_holder,
+            location: LOCKED_LOCATION,
+            note: r.note || '',
+            timestamp: r.timestamp
+          }));
+        }
+
+        persistLocal();
+        populateSelects();
+        renderAll();
+
+        setupRealtimeOrPolling();
+
+        if (manual) showToast('Supabase Live connected');
+      } catch (err) {
+        console.error('Supabase connection error:', err);
+        const msgText = (err && err.message) ? err.message : '';
+        const isPermErr = msgText.includes('42501') || msgText.toLowerCase().includes('permission denied') || msgText.toLowerCase().includes('schema cache');
+        state.isCloudConnected = false;
+        updateSyncIndicator(false);
+        if (healthBadge) {
+          healthBadge.textContent = isPermErr ? 'SQL Setup Required' : 'Offline / Local Mode';
+          healthBadge.className = 'text-[11px] font-mono text-amber-400';
+        }
+        if (manual) {
+          showToast(isPermErr ? 'Run the SQL script in Supabase SQL Editor first' : 'Run SQL setup script in Supabase first');
+        }
+      } finally {
+        if (submitBtn) submitBtn.textContent = 'Connect & Sync Live';
+      }
+    }
+
+    let cloudPollTimer = null;
+
+    function stopCloudSyncListeners() {
+      if (realtimeChannel && supabaseClient) {
+        try {
+          supabaseClient.removeChannel(realtimeChannel);
+        } catch (e) {}
+        realtimeChannel = null;
+      }
+      if (cloudPollTimer) {
+        clearInterval(cloudPollTimer);
+        cloudPollTimer = null;
+      }
+    }
+
+    async function refreshCloudDataQuietly() {
+      if (!state.isCloudConnected || !supabaseClient) return;
+      try {
+        const [assetsRes, logsRes] = await Promise.all([
+          supabaseClient.from('bonobhumi_assets').select('*').order('code', { ascending: true }),
+          supabaseClient.from('bonobhumi_custody_logs').select('*').order('timestamp', { ascending: false }).limit(100)
+        ]);
+        if (assetsRes.error) throw assetsRes.error;
+
+        if (assetsRes.data) {
+          state.assets = assetsRes.data.map(r => ({
+            id: r.id,
+            code: r.code,
+            name: r.name,
+            category: r.category,
+            specs: r.specs || '',
+            holder: r.holder,
+            location: LOCKED_LOCATION,
+            condition: r.condition === 'Needs Service' ? 'Needs Service' : 'Good',
+            updatedAt: r.updated_at
+          }));
+          state.assets.forEach(a => ensureMemberExists(a.holder));
+        }
+
+        if (logsRes && !logsRes.error && logsRes.data) {
+          state.logs = logsRes.data.map(r => ({
+            id: r.id,
+            assetCode: r.asset_code,
+            assetName: r.asset_name,
+            fromHolder: r.from_holder,
+            toHolder: r.to_holder,
+            location: LOCKED_LOCATION,
+            note: r.note || '',
+            timestamp: r.timestamp
+          }));
+        }
+
+        persistLocal();
+        populateSelects();
+        renderAll();
+      } catch (e) {}
+    }
+
+    function setupRealtimeOrPolling() {
+      stopCloudSyncListeners();
+      if (!supabaseClient) return;
+
+      try {
+        realtimeChannel = supabaseClient
+          .channel('bonobhumi-custody-live')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bonobhumi_assets' }, () => {
+            refreshCloudDataQuietly();
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'bonobhumi_custody_logs' }, () => {
+            refreshCloudDataQuietly();
+          })
+          .subscribe();
+      } catch (e) {
+        // Sandboxed iframes can block WebSockets; fallback polling keeps sync working
+      }
+
+      cloudPollTimer = setInterval(() => {
+        refreshCloudDataQuietly();
+      }, 12000);
+    }
+
+    async function syncAssetUpsert(asset) {
+      persistLocal();
+      if (state.isCloudConnected && supabaseClient) {
+        try {
+          await supabaseClient.from('bonobhumi_assets').upsert({
+            id: asset.id,
+            code: asset.code,
+            name: asset.name,
+            category: asset.category,
+            specs: asset.specs || '',
+            holder: asset.holder,
+            location: LOCKED_LOCATION,
+            condition: asset.condition || 'Good',
+            updated_at: asset.updatedAt || new Date().toISOString()
+          }, { onConflict: 'id' });
+        } catch (e) {}
+      }
+    }
+
+    async function syncAssetDelete(id) {
+      persistLocal();
+      if (state.isCloudConnected && supabaseClient) {
+        try {
+          await supabaseClient.from('bonobhumi_assets').delete().eq('id', id);
+        } catch (e) {}
+      }
+    }
+
+    async function syncLogInsert(log) {
+      persistLocal();
+      if (state.isCloudConnected && supabaseClient) {
+        try {
+          await supabaseClient.from('bonobhumi_custody_logs').insert({
+            id: log.id,
+            asset_code: log.assetCode,
+            asset_name: log.assetName,
+            from_holder: log.fromHolder,
+            to_holder: log.toHolder,
+            location: LOCKED_LOCATION,
+            note: log.note || '',
+            timestamp: log.timestamp || new Date().toISOString()
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function pushLocalToSupabase(silent = false) {
+      if (!supabaseClient) return;
+      try {
+        const rows = state.assets.map(a => ({
+          id: a.id,
+          code: a.code,
+          name: a.name,
+          category: a.category,
+          specs: a.specs || '',
+          holder: a.holder,
+          location: LOCKED_LOCATION,
+          condition: a.condition || 'Good',
+          updated_at: a.updatedAt || new Date().toISOString()
+        }));
+        const { error } = await supabaseClient.from('bonobhumi_assets').upsert(rows, { onConflict: 'id' });
+        if (!error && state.logs.length > 0) {
+          const logRows = state.logs.map(l => ({
+            id: l.id,
+            asset_code: l.assetCode,
+            asset_name: l.assetName,
+            from_holder: l.fromHolder,
+            to_holder: l.toHolder,
+            location: LOCKED_LOCATION,
+            note: l.note || '',
+            timestamp: l.timestamp
+          }));
+          await supabaseClient.from('bonobhumi_custody_logs').upsert(logRows, { onConflict: 'id' });
+        }
+        if (!silent) showToast(error ? 'Run SQL script first' : 'Synced Local → Cloud');
+      } catch (e) {
+        if (!silent) showToast('Could not push to Supabase');
+      }
+    }
+
+    function updateSyncIndicator(live) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      const discBtn = document.getElementById('disconnectSbBtn');
+      const pushBtn = document.getElementById('pushLocalSbBtn');
+      const badge = document.getElementById('sbHealthBadge');
+
+      if (live) {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-forest-400';
+        if (label) label.textContent = 'Supabase Live';
+        if (discBtn) discBtn.classList.remove('hidden');
+        if (pushBtn) pushBtn.classList.remove('hidden');
+        if (badge) {
+          badge.textContent = 'Connected';
+          badge.className = 'text-[11px] font-mono text-forest-400';
+        }
+      } else {
+        if (dot) dot.className = 'w-1.5 h-1.5 rounded-full bg-zinc-400';
+        if (label) label.textContent = 'Local Mode';
+        if (discBtn) discBtn.classList.add('hidden');
+        if (pushBtn) pushBtn.classList.add('hidden');
+        if (badge && badge.textContent === 'Connected') {
+          badge.textContent = 'Not connected';
+          badge.className = 'text-[11px] font-mono text-[var(--text-tertiary)]';
+        }
+      }
+    }
+
+    function ensureMemberExists(name) {
+      if (!name) return;
+      if (!state.members.some(m => m.id.toLowerCase() === name.toLowerCase())) {
+        state.members.push({ id: name, name, role: 'Creative Team' });
+      }
+    }
+
+    // ==========================================
+    // 3. RENDERING (TACTILE BENTO UI)
+    // ==========================================
+    function renderAll() {
+      const totalEl = document.getElementById('heroTotalCount');
+      if (totalEl) {
+        totalEl.textContent = `${state.assets.length} ${state.assets.length === 1 ? 'item' : 'items'}`;
+      }
+      renderRosterBar();
+      renderContextualBar();
+      renderCategoryTabs();
+      renderBentoGrid();
+      renderHistory();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function renderRosterBar() {
+      const container = document.getElementById('rosterPillBar');
+      if (!container) return;
+
+      const counts = {};
+      state.assets.forEach(a => {
+        counts[a.holder] = (counts[a.holder] || 0) + 1;
+      });
+
+      const isAll = state.selectedMember === 'All';
+      let html = `
+        <button onclick="selectMember('All')" class="spring-press shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium tabular-nums ${
+          isAll
+            ? 'text-white'
+            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+        }" style="${isAll ? 'background-color: var(--accent-green);' : 'background-color: var(--bg-pill); border: 1px solid var(--border-hairline);'}">
+          <span>All</span>
+          <span class="text-[11px] opacity-75">${state.assets.length}</span>
+        </button>
+      `;
+
+      state.members.forEach(m => {
+        const count = counts[m.id] || 0;
+        const active = state.selectedMember === m.id;
+        html += `
+          <button onclick="selectMember('${m.id.replace(/'/g, "\\'")}')" class="spring-press shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] font-medium tabular-nums ${
+            active
+              ? 'text-white'
+              : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }" style="${active ? 'background-color: var(--accent-green);' : 'background-color: var(--bg-pill); border: 1px solid var(--border-hairline);'}">
+            <span>${m.name}</span>
+            <span class="text-[11px] opacity-75">${count}</span>
+          </button>
+        `;
+      });
+
+      html += `
+        <button onclick="openAddMemberModal()" class="spring-press shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-medium text-[var(--text-tertiary)] hover:text-[var(--text-primary)] border border-dashed" style="border-color: var(--border-hover);">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Add Member</span>
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function renderContextualBar() {
+      const bar = document.getElementById('contextualMemberBar');
+      if (!bar) return;
+
+      const isAll = state.selectedMember === 'All';
+      const memberObj = state.members.find(m => m.id === state.selectedMember);
+      const assignedItems = isAll
+        ? state.assets
+        : state.assets.filter(a => a.holder === state.selectedMember);
+
+      const displayName = isAll ? 'Full Studio Inventory' : (memberObj ? memberObj.name : state.selectedMember);
+      const displayRole = isAll ? 'All Custodians · Muksudpur College Morr' : (memberObj ? memberObj.role : 'Custodian');
+
+      const editBtnHtml = !isAll && memberObj
+        ? `<button onclick="openEditMemberModal('${memberObj.id.replace(/'/g, "\\'")}')" class="spring-press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+             <i data-lucide="user-cog" class="w-3.5 h-3.5"></i>
+             <span>Edit Profile</span>
+           </button>`
+        : '';
+
+      bar.innerHTML = `
+        <div class="flex items-center gap-2.5 text-[13px] min-w-0 flex-wrap">
+          <span class="font-semibold tracking-[-0.01em] truncate">${displayName}</span>
+          <span class="text-[var(--text-tertiary)]">—</span>
+          <span class="text-[var(--text-secondary)] truncate">${displayRole}</span>
+          <span class="text-[var(--text-tertiary)]">·</span>
+          <span class="font-mono text-[12px] text-[var(--text-secondary)] tabular-nums shrink-0">${assignedItems.length} ${assignedItems.length === 1 ? 'item' : 'items'}</span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          ${editBtnHtml}
+          <button onclick="exportCustodyExcel()" class="spring-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[var(--text-primary)] hover:text-white" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" onmouseover="this.style.backgroundColor='var(--accent-green)'" onmouseout="this.style.backgroundColor='var(--bg-pill)'">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+            <span>Export Excel</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabBar');
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat;
+        return `
+          <button onclick="selectCategory('${cat}')" class="spring-press shrink-0 px-3 py-1.5 rounded-full text-[12px] font-medium transition-colors ${
+            active
+              ? 'text-[var(--text-primary)] font-semibold'
+              : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]'
+          }" style="${active ? 'background-color: var(--bg-pill); border: 1px solid var(--border-hairline);' : ''}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getFilteredAssets() {
+      const input = document.getElementById('searchInput');
+      const query = input ? input.value.toLowerCase().trim() : '';
+      return state.assets.filter(item => {
+        const matchMember = state.selectedMember === 'All' || item.holder === state.selectedMember;
+        const matchCategory = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+        const matchQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.code.toLowerCase().includes(query) ||
+          (item.specs || '').toLowerCase().includes(query) ||
+          item.holder.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchMember && matchCategory && matchQuery;
+      });
+    }
+
+    function renderBentoGrid() {
+      const grid = document.getElementById('bentoGrid');
+      if (!grid) return;
+
+      const items = getFilteredAssets();
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl py-16 px-6 text-center space-y-2" style="background-color: var(--bg-card); border: 1px solid var(--border-hairline);">
+            <p class="text-[15px] font-medium text-[var(--text-secondary)]">No matching equipment</p>
+            <p class="text-[12px] text-[var(--text-tertiary)]">Try selecting another team member or clearing your search filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, index) => {
+        const needsService = item.condition === 'Needs Service';
+        return `
+          <article
+            onclick="openInspectModal('${item.id}')"
+            onmousemove="handleCardMouseMove(event, this)"
+            class="bento-card animate-bento rounded-3xl p-6 flex flex-col justify-between gap-5"
+            style="animation-delay: ${Math.min(index * 25, 250)}ms;"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-mono font-medium text-[var(--text-tertiary)] tracking-wide">${item.code}</span>
+                <span class="text-[var(--text-tertiary)] opacity-40">·</span>
+                <span class="text-[12px] text-[var(--text-tertiary)] truncate">${item.category}</span>
+              </div>
+
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[12px] font-medium shrink-0" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);">
+                <span class="w-1.5 h-1.5 rounded-full ${needsService ? 'bg-amber-400' : 'bg-forest-400'}" title="${item.condition}"></span>
+                <span class="text-[var(--text-primary)]">${item.holder}</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <h3 class="text-[19px] font-semibold tracking-[-0.02em] leading-snug">
+                ${item.name}
+              </h3>
+              <p class="text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                ${item.specs || 'Studio equipment'}
+              </p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function handleCardMouseMove(e, el) {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      el.style.setProperty('--mouse-x', `${x}px`);
+      el.style.setProperty('--mouse-y', `${y}px`);
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      const dot = document.getElementById('historyDot');
+      if (!container) return;
+
+      if (dot && state.logs.length > 0) dot.classList.remove('hidden');
+
+      if (state.logs.length === 0) {
+        container.innerHTML = `<p class="text-[12px] text-[var(--text-tertiary)] text-center py-14">No custody handovers logged yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = state.logs.map(log => {
+        const d = new Date(log.timestamp);
+        const formattedTime = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' · ' +
+                              d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="py-4 space-y-1">
+            <div class="flex items-center justify-between text-[11px] text-[var(--text-tertiary)]">
+              <span class="font-mono">${log.assetCode}</span>
+              <span>${formattedTime}</span>
+            </div>
+            <p class="text-[13px] font-medium">${log.assetName}</p>
+            <p class="text-[12px] text-[var(--text-secondary)]">
+              ${log.fromHolder} <span class="mx-1 opacity-50">→</span> <span class="font-medium text-[var(--text-primary)]">${log.toHolder}</span>
+            </p>
+            ${log.note ? `<p class="text-[11px] text-[var(--text-tertiary)] pt-0.5">"${log.note}"</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 4. EXPORT EXCEL (.XLS)
+    // ==========================================
+    function escapeXml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function exportCustodyExcel() {
+      const isAll = state.selectedMember === 'All';
+      const memberObj = state.members.find(m => m.id === state.selectedMember);
+      const items = isAll
+        ? state.assets
+        : state.assets.filter(a => a.holder === state.selectedMember);
+
+      const scopeLabel = isAll ? 'Full Studio Inventory' : (memberObj ? memberObj.name : state.selectedMember);
+      const roleLabel = isAll ? 'All Custodians' : (memberObj ? memberObj.role : 'Custodian');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+
+      const rowsHtml = items.map((item, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeXml(item.code)}</td>
+          <td>${escapeXml(item.name)}</td>
+          <td>${escapeXml(item.category)}</td>
+          <td>${escapeXml(item.specs || '')}</td>
+          <td>${escapeXml(item.holder)}</td>
+          <td>${escapeXml(item.condition || 'Good')}</td>
+          <td>${escapeXml(LOCKED_LOCATION)}</td>
+        </tr>
+      `).join('');
+
+      const xlsContent = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            table { border-collapse: collapse; font-family: Inter, Arial, sans-serif; font-size: 12px; }
+            th { background-color: #10664D; color: #FFFFFF; font-weight: 600; border: 1px solid #D1D5DB; padding: 8px 10px; text-align: left; }
+            td { border: 1px solid #D1D5DB; padding: 7px 10px; }
+            .title { font-size: 16px; font-weight: 700; color: #111827; }
+            .meta { font-size: 12px; color: #4B5563; }
+          </style>
+        </head>
+        <body>
+          <div class="title">Bonobhumi Creative — Custody Sheet (${escapeXml(scopeLabel)})</div>
+          <div class="meta">Location: ${escapeXml(LOCKED_LOCATION)} | Role / Scope: ${escapeXml(roleLabel)} | Exported: ${escapeXml(dateStamp)} | Total Items: ${items.length}</div>
+          <br/>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Code</th>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Specifications</th>
+                <th>Custodian</th>
+                <th>Condition</th>
+                <th>Location</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml || `<tr><td colspan="8">No equipment assigned.</td></tr>`}
+            </tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob([xlsContent], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const slug = scopeLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'studio';
+      a.href = url;
+      a.download = `bonobhumi-custody-${slug}-${dateStamp}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${scopeLabel} Excel`);
+    }
+
+    // ==========================================
+    // 5. TAP-TO-INSPECT & 1-TAP REASSIGNMENT
+    // ==========================================
+    function selectMember(id) {
+      state.selectedMember = id;
+      renderRosterBar();
+      renderContextualBar();
+      renderBentoGrid();
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      renderCategoryTabs();
+      renderBentoGrid();
+    }
+
+    function openInspectModal(id) {
+      const asset = state.assets.find(a => a.id === id);
+      if (!asset) return;
+
+      state.inspectedAssetId = id;
+      document.getElementById('inspectCode').textContent = asset.code;
+      document.getElementById('inspectCategory').textContent = asset.category;
+      document.getElementById('inspectName').textContent = asset.name;
+      document.getElementById('inspectSpecs').textContent = asset.specs || 'Studio equipment';
+      document.getElementById('inspectNoteInput').value = '';
+
+      const pillContainer = document.getElementById('inspectHolderPills');
+      pillContainer.innerHTML = state.members.map(m => {
+        const isCurrent = asset.holder === m.id;
+        return `
+          <button
+            type="button"
+            onclick="instantReassign('${m.id.replace(/'/g, "\\'")}')"
+            class="spring-press px-4 py-2 rounded-full text-[13px] font-medium flex items-center gap-1.5 ${
+              isCurrent
+                ? 'text-white'
+                : 'text-[var(--text-primary)] hover:opacity-85'
+            }"
+            style="${isCurrent ? 'background-color: var(--accent-green);' : 'background-color: var(--bg-pill); border: 1px solid var(--border-hairline);'}"
+          >
+            ${isCurrent ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+            <span>${m.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      openModal('inspectModal');
+    }
+
+    async function instantReassign(newHolder) {
+      const id = state.inspectedAssetId;
+      const idx = state.assets.findIndex(a => a.id === id);
+      if (idx === -1) return;
+
+      const oldHolder = state.assets[idx].holder;
+      const note = document.getElementById('inspectNoteInput').value.trim();
+
+      if (oldHolder === newHolder && !note) {
+        closeModal('inspectModal');
+        return;
+      }
+
+      const nowIso = new Date().toISOString();
+      const updated = {
+        ...state.assets[idx],
+        holder: newHolder,
+        location: LOCKED_LOCATION,
+        updatedAt: nowIso
+      };
+      state.assets[idx] = updated;
+
+      const logEntry = {
+        id: 'log-' + Date.now(),
+        assetCode: updated.code,
+        assetName: updated.name,
+        fromHolder: oldHolder,
+        toHolder: newHolder,
+        location: LOCKED_LOCATION,
+        note: note,
+        timestamp: nowIso
+      };
+      state.logs.unshift(logEntry);
+
+      renderAll();
+      closeModal('inspectModal');
+      showToast(`Assigned to ${newHolder}`);
+
+      await syncAssetUpsert(updated);
+      await syncLogInsert(logEntry);
+    }
+
+    function switchInspectToEdit() {
+      const id = state.inspectedAssetId;
+      closeModal('inspectModal');
+      openEditAssetModal(id);
+    }
+
+    async function deleteInspectedAsset() {
+      const id = state.inspectedAssetId;
+      if (!id) return;
+      state.assets = state.assets.filter(a => a.id !== id);
+      renderAll();
+      closeModal('inspectModal');
+      showToast('Asset removed');
+      await syncAssetDelete(id);
+    }
+
+    // ==========================================
+    // 6. ADD / EDIT ASSET & TEAM MEMBER FORMS
+    // ==========================================
+    function populateSelects() {
+      const select = document.getElementById('formHolder');
+      if (!select) return;
+      select.innerHTML = state.members.map(m => `<option value="${escapeXml(m.id)}">${escapeXml(m.name)}</option>`).join('');
+    }
+
+    function openAddAssetModal() {
+      document.getElementById('assetFormTitle').textContent = 'Add New Asset';
+      document.getElementById('formAssetId').value = '';
+      document.getElementById('formCode').value = '';
+      document.getElementById('formName').value = '';
+      document.getElementById('formCategory').value = 'Camera';
+      document.getElementById('formHolder').value = state.selectedMember !== 'All' ? state.selectedMember : 'Rohaan';
+      document.getElementById('formSpecs').value = '';
+      document.getElementById('formCondition').value = 'Good';
+      openModal('assetFormModal');
+    }
+
+    function openEditAssetModal(id) {
+      const asset = state.assets.find(a => a.id === id);
+      if (!asset) return;
+      document.getElementById('assetFormTitle').textContent = 'Edit Asset Details';
+      document.getElementById('formAssetId').value = asset.id;
+      document.getElementById('formCode').value = asset.code;
+      document.getElementById('formName').value = asset.name;
+      document.getElementById('formCategory').value = asset.category;
+      document.getElementById('formHolder').value = asset.holder;
+      document.getElementById('formSpecs').value = asset.specs || '';
+      document.getElementById('formCondition').value = asset.condition || 'Good';
+      openModal('assetFormModal');
+    }
+
+    async function handleAssetFormSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('formAssetId').value;
+      const code = document.getElementById('formCode').value.trim().toUpperCase();
+      const name = document.getElementById('formName').value.trim();
+      const category = document.getElementById('formCategory').value;
+      const holder = document.getElementById('formHolder').value;
+      const specs = document.getElementById('formSpecs').value.trim();
+      const condition = document.getElementById('formCondition').value;
+      const nowIso = new Date().toISOString();
+
+      if (editId) {
+        const idx = state.assets.findIndex(a => a.id === editId);
+        if (idx !== -1) {
+          const oldHolder = state.assets[idx].holder;
+          const updated = {
+            ...state.assets[idx],
+            code, name, category, holder, specs, condition,
+            location: LOCKED_LOCATION,
+            updatedAt: nowIso
+          };
+          state.assets[idx] = updated;
+
+          let logEntry = null;
+          if (oldHolder !== holder) {
+            logEntry = {
+              id: 'log-' + Date.now(),
+              assetCode: code,
+              assetName: name,
+              fromHolder: oldHolder,
+              toHolder: holder,
+              location: LOCKED_LOCATION,
+              note: 'Reassigned via asset edit',
+              timestamp: nowIso
+            };
+            state.logs.unshift(logEntry);
+          }
+
+          renderAll();
+          closeModal('assetFormModal');
+          showToast(`Saved ${name}`);
+          await syncAssetUpsert(updated);
+          if (logEntry) await syncLogInsert(logEntry);
+        }
+      } else {
+        const created = {
+          id: 'ast-' + Date.now(),
+          code, name, category, holder, specs, condition,
+          location: LOCKED_LOCATION,
+          updatedAt: nowIso
+        };
+        const logEntry = {
+          id: 'log-' + Date.now(),
+          assetCode: code,
+          assetName: name,
+          fromHolder: 'New Equipment',
+          toHolder: holder,
+          location: LOCKED_LOCATION,
+          note: 'Registered at Muksudpur College Morr',
+          timestamp: nowIso
+        };
+        state.assets.unshift(created);
+        state.logs.unshift(logEntry);
+        renderAll();
+        closeModal('assetFormModal');
+        showToast(`Added ${name}`);
+        await syncAssetUpsert(created);
+        await syncLogInsert(logEntry);
+      }
+    }
+
+    function openAddMemberModal() {
+      document.getElementById('memberModalTitle').textContent = 'Add Team Member';
+      document.getElementById('editMemberId').value = '';
+      document.getElementById('newMemberName').value = '';
+      document.getElementById('newMemberRole').value = '';
+      document.getElementById('deleteMemberBtn').classList.add('hidden');
+      document.getElementById('saveMemberSubmitBtn').textContent = 'Add';
+      openModal('addMemberModal');
+    }
+
+    function openEditMemberModal(memberId) {
+      const member = state.members.find(m => m.id === memberId);
+      if (!member) return;
+      document.getElementById('memberModalTitle').textContent = 'Edit Profile';
+      document.getElementById('editMemberId').value = member.id;
+      document.getElementById('newMemberName').value = member.name;
+      document.getElementById('newMemberRole').value = member.role || '';
+      const delBtn = document.getElementById('deleteMemberBtn');
+      if (member.id === 'Office Pool') {
+        delBtn.classList.add('hidden');
+      } else {
+        delBtn.classList.remove('hidden');
+      }
+      document.getElementById('saveMemberSubmitBtn').textContent = 'Save';
+      openModal('addMemberModal');
+    }
+
+    async function handleMemberFormSubmit(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editMemberId').value;
+      const name = document.getElementById('newMemberName').value.trim();
+      const role = document.getElementById('newMemberRole').value.trim() || 'Creative Team';
+      if (!name) return;
+
+      if (editId) {
+        const idx = state.members.findIndex(m => m.id === editId);
+        if (idx !== -1) {
+          const oldName = state.members[idx].name;
+          state.members[idx] = { ...state.members[idx], name, role };
+
+          const nowIso = new Date().toISOString();
+          const updatedAssets = [];
+          if (oldName !== name) {
+            state.assets.forEach(a => {
+              if (a.holder === oldName) {
+                a.holder = name;
+                a.updatedAt = nowIso;
+                updatedAssets.push(a);
+              }
+            });
+            if (state.selectedMember === oldName) {
+              state.selectedMember = editId;
+            }
+          }
+
+          persistLocal();
+          populateSelects();
+          renderAll();
+          closeModal('addMemberModal');
+          showToast(`Updated ${name}`);
+
+          for (const ua of updatedAssets) {
+            await syncAssetUpsert(ua);
+          }
+        }
+        return;
+      }
+
+      if (state.members.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+        showToast('Member already in roster');
+        return;
+      }
+
+      state.members.push({ id: name, name, role });
+      persistLocal();
+      populateSelects();
+      renderAll();
+      document.getElementById('newMemberName').value = '';
+      document.getElementById('newMemberRole').value = '';
+      closeModal('addMemberModal');
+      showToast(`Added ${name} to roster`);
+    }
+
+    async function deleteCurrentMember() {
+      const editId = document.getElementById('editMemberId').value;
+      if (!editId || editId === 'Office Pool') return;
+
+      const member = state.members.find(m => m.id === editId);
+      const memberName = member ? member.name : editId;
+      const fallbackHolder = state.members.some(m => m.name === 'Office Pool') ? 'Office Pool' : (state.members[0]?.name || 'Office Pool');
+      const nowIso = new Date().toISOString();
+      const movedAssets = [];
+      const newLogs = [];
+
+      state.assets.forEach(a => {
+        if (a.holder === memberName) {
+          a.holder = fallbackHolder;
+          a.updatedAt = nowIso;
+          movedAssets.push(a);
+          const logEntry = {
+            id: 'log-' + Date.now() + '-' + a.id,
+            assetCode: a.code,
+            assetName: a.name,
+            fromHolder: memberName,
+            toHolder: fallbackHolder,
+            location: LOCKED_LOCATION,
+            note: `Returned to ${fallbackHolder} after removing ${memberName}`,
+            timestamp: nowIso
+          };
+          state.logs.unshift(logEntry);
+          newLogs.push(logEntry);
+        }
+      });
+
+      state.members = state.members.filter(m => m.id !== editId);
+      if (state.selectedMember === editId) {
+        state.selectedMember = 'All';
+      }
+
+      persistLocal();
+      populateSelects();
+      renderAll();
+      closeModal('addMemberModal');
+      showToast(`Removed ${memberName}`);
+
+      for (const ma of movedAssets) {
+        await syncAssetUpsert(ma);
+      }
+      for (const nl of newLogs) {
+        await syncLogInsert(nl);
+      }
+    }
+
+    // ==========================================
+    // 7. SUPABASE SETTINGS, BACKUP & HELPERS
+    // ==========================================
+    function copySetupSQL() {
+      const sql = document.getElementById('supabaseSqlCode').textContent;
+      const el = document.createElement('textarea');
+      el.value = sql;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast('SQL Setup Script copied');
+    }
+
+    function saveSupabaseConfig(e) {
+      e.preventDefault();
+      const cfg = {
+        url: normalizeSbUrl(document.getElementById('sbProjectUrl').value),
+        anonKey: document.getElementById('sbAnonKey').value.trim()
+      };
+      document.getElementById('sbProjectUrl').value = cfg.url;
+      state.supabaseConfig = cfg;
+      localStorage.setItem(STORAGE_KEYS.SB_CONFIG, JSON.stringify(cfg));
+      closeModal('supabaseModal');
+      connectSupabase(cfg, true);
+    }
+
+    function disconnectSupabase() {
+      stopCloudSyncListeners();
+      localStorage.removeItem(STORAGE_KEYS.SB_CONFIG);
+      state.supabaseConfig = null;
+      state.isCloudConnected = false;
+      supabaseClient = null;
+      updateSyncIndicator(false);
+      closeModal('supabaseModal');
+      showToast('Disconnected — using Local Mode');
+    }
+
+    function exportJSON() {
+      const data = JSON.stringify({ assets: state.assets, logs: state.logs, members: state.members }, null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bonobhumi-custody-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup exported');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (Array.isArray(parsed.assets)) {
+            state.assets = parsed.assets.map(a => ({
+              ...a,
+              location: LOCKED_LOCATION,
+              condition: a.condition === 'Needs Service' ? 'Needs Service' : 'Good'
+            }));
+            state.logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+            if (Array.isArray(parsed.members) && parsed.members.length > 0) {
+              state.members = parsed.members;
+            }
+            persistLocal();
+            populateSelects();
+            renderAll();
+            if (state.isCloudConnected) await pushLocalToSupabase(true);
+            closeModal('supabaseModal');
+            showToast('Backup restored');
+          }
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    async function resetDefaultData() {
+      state.assets = [...DEFAULT_ASSETS];
+      state.logs = [...DEFAULT_LOGS];
+      state.members = [...DEFAULT_MEMBERS];
+      state.selectedMember = 'All';
+      state.selectedCategory = 'All';
+      persistLocal();
+      populateSelects();
+      renderAll();
+      if (state.isCloudConnected) await pushLocalToSupabase(true);
+      closeModal('supabaseModal');
+      showToast('Default inventory restored');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('historyDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      if (!drawer || !backdrop) return;
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const textEl = document.getElementById('toastText');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2500);
+    }
+
+    function initCustomCursor() {
+      const ring = document.getElementById('custom-cursor-ring');
+      const dot = document.getElementById('custom-cursor-dot');
+      if (!ring || !dot || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      let mouseX = -100;
+      let mouseY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let visible = false;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+        if (!visible) {
+          ringX = mouseX;
+          ringY = mouseY;
+          ring.style.opacity = '1';
+          dot.style.opacity = '1';
+          visible = true;
+        }
+
+        const hoverTarget = e.target.closest('button, a, input, select, .bento-card, [onclick], label[for]');
+        ring.classList.toggle('is-hovering', Boolean(hoverTarget));
+      }, { passive: true });
+
+      document.addEventListener('mousedown', () => ring.classList.add('is-pressed'));
+      document.addEventListener('mouseup', () => ring.classList.remove('is-pressed'));
+      document.addEventListener('mouseleave', () => {
+        visible = false;
+        ring.style.opacity = '0';
+        dot.style.opacity = '0';
+      });
+
+      function tick() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      initCustomCursor();
+    });
+  </script>
+</body>
+</html>
