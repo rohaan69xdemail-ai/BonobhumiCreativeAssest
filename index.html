@@ -741,7 +741,11 @@ end $$;</pre>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] text-[var(--text-tertiary)] mb-1">Supabase Project URL</label>
-            <input type="url" id="sbProjectUrl" required placeholder="https://fvuinkldkwnaglveltjb.supabase.co" class="w-full rounded-xl px-3 py-2 text-[12px] font-mono focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+            <input type="url" id="sbProjectUrl" required placeholder="https://bpqpazbiegbqmrjdezax.supabase.co" class="w-full rounded-xl px-3 py-2 text-[12px] font-mono focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[var(--text-tertiary)] mb-1">Anon / Publishable Key</label>
+            <input type="text" id="sbAnonKey" required placeholder="sb_publishable_s69tsJIs5oPQ7WH26z5xoA_deA-l2a9" class="w-full rounded-xl px-3 py-2 text-[12px] font-mono focus:outline-none" style="background-color: var(--bg-pill); border: 1px solid var(--border-hairline);" />
           </div>
           <div>
             <label class="block text-[11px] text-[var(--text-tertiary)] mb-1">Anon / Publishable Key</label>
@@ -811,8 +815,8 @@ end $$;</pre>
     const LOCKED_LOCATION = 'Muksudpur College Morr';
     const LOGO_URL = 'https://cdn2.bizmation.xyz/bonobhumi/2026/03/880532378021773830725.webp';
     const DEFAULT_SUPABASE_CONFIG = {
-      url: 'https://fvuinkldkwnaglveltjb.supabase.co',
-      anonKey: 'sb_publishable_tMnvrZ7E92S8S4dkuRRbeA_Vd5svTLV'
+      url: 'https://bpqpazbiegbqmrjdezax.supabase.co',
+      anonKey: 'sb_publishable_s69tsJIs5oPQ7WH26z5xoA_deA-l2a9'
     };
 
     const DEFAULT_MEMBERS = [
@@ -1005,11 +1009,11 @@ end $$;</pre>
     ];
 
     const STORAGE_KEYS = {
-      ASSETS: 'bonobhumi_custody_assets_v4',
-      LOGS: 'bonobhumi_custody_logs_v4',
-      MEMBERS: 'bonobhumi_custody_members_v4',
-      THEME: 'bonobhumi_custody_theme_v4',
-      SB_CONFIG: 'bonobhumi_custody_sb_v4'
+      ASSETS: 'bonobhumi_custody_assets_v5',
+      LOGS: 'bonobhumi_custody_logs_v5',
+      MEMBERS: 'bonobhumi_custody_members_v5',
+      THEME: 'bonobhumi_custody_theme_v5',
+      SB_CONFIG: 'bonobhumi_custody_sb_v5'
     };
 
     let state = {
@@ -1054,7 +1058,12 @@ end $$;</pre>
       const savedSb = localStorage.getItem(STORAGE_KEYS.SB_CONFIG);
       if (savedSb) {
         try {
-          state.supabaseConfig = JSON.parse(savedSb);
+          const parsedSb = JSON.parse(savedSb);
+          const cleanedUrl = normalizeSbUrl(parsedSb.url || '');
+          const cleanedKey = (parsedSb.anonKey || '').trim();
+          state.supabaseConfig = (cleanedUrl && cleanedKey)
+            ? { url: cleanedUrl, anonKey: cleanedKey }
+            : { ...DEFAULT_SUPABASE_CONFIG };
         } catch (e) {
           state.supabaseConfig = { ...DEFAULT_SUPABASE_CONFIG };
         }
